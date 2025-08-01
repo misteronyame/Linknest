@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LinkNest – Smart Link Organizer</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    rel="stylesheet"
+  >
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen p-6 font-sans">
+  <div class="max-w-3xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <h1 class="text-3xl font-bold text-center">🔗 LinkNest</h1>
+    <p class="text-center text-gray-600">
+      Save, tag, check & export/import your affiliate/dropship links.
+    </p>
+
+    <!-- Controls: Search, Tag Filter, Sort -->
+    <div class="flex flex-wrap gap-2 mb-4">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search links..."
+        class="flex-1 px-4 py-2 border rounded"
+      />
+      <select id="tagFilter" class="px-4 py-2 border rounded">
+        <option value="">All Tags</option>
+      </select>
+      <select id="sortSelect" class="px-4 py-2 border rounded">
+        <option value="newest">Sort: Newest</option>
+        <option value="title">Sort: Title A→Z</option>
+        <option value="status">Sort: Status</option>
+      </select>
+    </div>
+
+    <!-- Add Link Form -->
+    <form id="linkForm" class="bg-white p-4 rounded shadow space-y-3">
+      <input
+        id="titleInput"
+        type="text"
+        placeholder="Title"
+        required
+        class="w-full px-3 py-2 border rounded"
+      />
+      <input
+        id="urlInput"
+        type="url"
+        placeholder="URL (e.g., https://example.com)"
+        required
+        class="w-full px-3 py-2 border rounded"
+      />
+      <input
+        id="tagInput"
+        type="text"
+        placeholder="Tag (optional)"
+        class="w-full px-3 py-2 border rounded"
+      />
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+      >
+        ➕ Add Link
+      </button>
+    </form>
+
+    <!-- Export / Import -->
+    <div class="flex gap-2">
+      <button
+        onclick="exportLinks('json')"
+        class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+      >⬇️ Export JSON</button>
+      <button
+        onclick="exportLinks('txt')"
+        class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800"
+      >⬇️ Export TXT</button>
+      <button
+        onclick="exportLinks('csv')"
+        class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600"
+      >⬇️ Export CSV</button>
+
+      <input
+        type="file"
+        id="importFile"
+        accept=".json"
+        class="hidden"
+        onchange="handleImport(event)"
+      />
+      <button
+        onclick="document.getElementById('importFile').click()"
+        class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+      >🔁 Import JSON</button>
+    </div>
+
+    <!-- Links List -->
+    <div id="linkList" class="space-y-2"></div>
+  </div>
+</body>
+</html>
